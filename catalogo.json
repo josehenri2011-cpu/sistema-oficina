@@ -1,0 +1,14 @@
+[
+    {
+        "serviço": "oleo",
+        "preço": 45.0
+    },
+    {
+        "serviço": "borracha",
+        "preço": 95.0
+    },
+    {
+        "serviço": "mao de obra",
+        "preço": 15.0
+    }
+]

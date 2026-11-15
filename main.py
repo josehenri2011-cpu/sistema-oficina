@@ -15,7 +15,7 @@ while True:
 
     1 - Cadastrar cliente
     2 - Cadastrar serviço
-    3 - Cadastrar serviço
+    3 - Cadastrar veiculo
 
     ========================================
     """)
@@ -28,9 +28,11 @@ while True:
         persistencia.salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_serviço)
     elif opçao == 2:
         cadastros.registro_serviços(catalago)
+        persistencia.salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_serviço)
         
     elif opçao == 3:
-        cadastros.registro_serviços(catalago)
+        cadastros.criar_veiculo(cadastros_veiculos)
+        persistencia.salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_serviço)
         
 
     # Demais opções do menu serão trabalhadas depois

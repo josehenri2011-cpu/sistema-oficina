@@ -22,6 +22,9 @@ def salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_ser
    
    for placa, dados in cadastros_veiculos.items():
         placa=placa
+        
+        print(placa,type(dados),dados)
+        
         dados_veiculos=dados.__dict__
         
         
@@ -38,6 +41,9 @@ def salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_ser
    
    with open("catalogo.json","w") as arquivo:
         json.dump(catalago, arquivo, ensure_ascii=False, indent=4)
+   
+   
+   
    with open("Solicitaçoes_serviço.json","w") as arquivo:
         json.dump(Solicitaçoes_serviço, arquivo, ensure_ascii=False, indent=4)
 
@@ -79,16 +85,14 @@ def carregar_json_veiculos():
             dic_veiculos={}
             for placa, dados in dados_veiculos.items():
                 placa=placa
-                atributos=dados
-                
+                atributos=dados["dados_veiculos"]
                 objeto_veiculos=Veiculo(
                     atributos["placa"],
                     atributos["modelo"],
                     atributos["proprietario"],
                     )
-                dic_veiculos[placa]={
-                   "veiculos":objeto_veiculos    
-               } 
+                dic_veiculos[placa]=objeto_veiculos    
+                
             
             return dic_veiculos
     except FileNotFoundError:
@@ -102,6 +106,9 @@ def carregar_json_catalogo():
             return catalogo
     except FileNotFoundError:
         return []
+
+
+
 def carregar_Json_Solicitaçoes_serviço():
     try:
         with open("Solicitaçoes_serviço.json","r") as arquivo:

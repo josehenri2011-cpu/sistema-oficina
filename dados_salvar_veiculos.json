@@ -1,0 +1,16 @@
+{
+    "abc1234": {
+        "dados_veiculos": {
+            "placa": "abc1234",
+            "modelo": "ford",
+            "proprietario": "joao"
+        }
+    },
+    "juy1278": {
+        "dados_veiculos": {
+            "placa": "juy1278",
+            "modelo": "celta",
+            "proprietario": "muiu"
+        }
+    }
+}
