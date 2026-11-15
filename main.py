@@ -25,14 +25,13 @@ while True:
 
     if opçao == 1:
         id = cadastros.criar_cliente(cadastros_clientes, id)
-        persistencia.salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_serviço)
+        persistencia.salvar_clientes(cadastros_clientes)
     elif opçao == 2:
         cadastros.registro_serviços(catalago)
-        persistencia.salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_serviço)
-        
+        persistencia.salvar_catalogo(catalago)
     elif opçao == 3:
         cadastros.criar_veiculo(cadastros_veiculos)
-        persistencia.salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_serviço)
+        persistencia.salvar_veiculos(cadastros_veiculos)
         
 
     # Demais opções do menu serão trabalhadas depois

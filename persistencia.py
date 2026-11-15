@@ -1,9 +1,11 @@
 import json
 from cadastros import Clientes
 from cadastros import Veiculo
-def salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_serviço):
-   dados_salvar_clientes={}
-   for cpf, dados in cadastros_clientes.items():
+
+
+def salvar_clientes(cadastros_clientes):
+    dados_salvar_clientes={}
+    for cpf, dados in cadastros_clientes.items():
        
        dados_cliente=dados["cliente"].__dict__
        id=dados["ID"]
@@ -14,37 +16,28 @@ def salvar_json(cadastros_clientes,cadastros_veiculos,catalago,Solicitaçoes_ser
         "cliente": dados_cliente
          }
     
-   with open("dados_salvar_clientes.json", "w") as arquivo:
+    with open("dados_salvar_clientes.json", "w") as arquivo:
         json.dump(dados_salvar_clientes,arquivo,ensure_ascii=False, indent=4)
-        
-   
-   dados_salvar_veiculos={}
-   
-   for placa, dados in cadastros_veiculos.items():
-        placa=placa
-        
-        print(placa,type(dados),dados)
-        
+
+def salvar_veiculos(cadastros_veiculos):
+    dados_salvar_veiculos={}
+    for placa, dados in cadastros_veiculos.items():
         dados_veiculos=dados.__dict__
-        
-        
         dados_salvar_veiculos[placa]={
-            "dados_veiculos":dados_veiculos,
-            
+            "dados_veiculos":dados_veiculos
         }
-        
-        
-   with open("dados_salvar_veiculos.json","w") as arquivo:
-        json.dump(dados_salvar_veiculos, arquivo, ensure_ascii=False, indent=4)
-   
-   
-   
-   with open("catalogo.json","w") as arquivo:
+    
+    with open("dados_salvar_veiculos.json", "w") as arquivo:
+        json.dump(dados_salvar_veiculos,arquivo,ensure_ascii=False, indent=4)
+
+
+
+def salvar_catalogo(catalago):
+    with open("catalogo.json", "w") as arquivo:
         json.dump(catalago, arquivo, ensure_ascii=False, indent=4)
-   
-   
-   
-   with open("Solicitaçoes_serviço.json","w") as arquivo:
+
+def salvar_solicitacoes_servico(Solicitaçoes_serviço):
+    with open("Solicitaçoes_serviço.json", "w") as arquivo:
         json.dump(Solicitaçoes_serviço, arquivo, ensure_ascii=False, indent=4)
 
 def carregar_json_clientes():

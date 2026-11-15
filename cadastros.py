@@ -119,9 +119,7 @@ def ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos):
             print("placa nao encontrada")
         else:
             break
-            
-    
-    
+        
     serviço=input("quais serviço deseja solicitar? ")           
     Solicitaçoes_serviço[id_ordens]={
                 "placa":placa,
