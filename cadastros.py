@@ -111,7 +111,7 @@ def registro_serviços(catalago):
     catalago.append(novo_serviço)    
     
  
-def ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos):    
+def criar_ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos, catalago):
     id_ordens+=1
     while True:
         placa=input("insira a placa do veiculo")
@@ -135,6 +135,18 @@ def ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos):
                         
             
         elif resposta=="nao":
+         
+         total=0  
+         for dic in catalago:
+           if dic["serviço"]==serviço:
+              total+=dic["preço"]
+              
+               
+        
+           print("total da ordem",total)
+           
+           
+           
            return id_ordens
 
 
