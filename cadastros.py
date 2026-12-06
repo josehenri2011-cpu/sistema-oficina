@@ -8,10 +8,11 @@ class Clientes():
         
 
 class Veiculo:
-    def __init__(self, placa: str, modelo: str, proprietario: str):
+    def __init__(self, placa, modelo, proprietario,cpf_proprietario):
         self.placa = placa
         self.modelo = modelo
         self.proprietario = proprietario
+        self.cpf_proprietario= cpf_proprietario
 
 
 
@@ -35,34 +36,6 @@ def validar_placa():
 
 
 # --- FUNÇÃO DE CADASTRO (Focada apenas no fluxo) ---
-def criar_veiculo(cadastros_veiculos):
-    print("\n--- NOVO CADASTRO DE VEÍCULO ---")
-    
-    # Validações aplicadas de forma limpa
-    while True:
-        placa=validar_placa()
-        
-        if placa in cadastros_veiculos:
-            print(f"❌ Erro: Já existe um veículo cadastrado com a placa {placa}.")
-        else:
-            break
-            
-
-    
-    modelo = input("Digite o modelo do veículo: ")
-    if not modelo:
-        print("❌ Erro: O modelo não pode ficar vazio.")
-        return
-
-    proprietario = input("Digite o nome do proprietário: ").strip()
-    if not proprietario:
-        print("❌ Erro: O proprietário não pode ficar vazio.")
-        return
-
-    # Se passou por tudo, cria o objeto
-    novo_veiculo = Veiculo(placa=placa, modelo=modelo, proprietario=proprietario)
-    cadastros_veiculos[placa] = novo_veiculo
-    print(f"✅ Veículo '{modelo}' cadastrado com sucesso!")
 
 
 def criar_cliente(cadastros_clientes,id):
@@ -93,6 +66,56 @@ def criar_cliente(cadastros_clientes,id):
     
     
 
+def criar_veiculo(cadastros_veiculos,cadastros_clientes):
+    print("\n--- NOVO CADASTRO DE VEÍCULO ---")
+    
+    # Validações aplicadas de forma limpa
+    while True:
+        placa=validar_placa()
+        
+        if placa in cadastros_veiculos:
+            print(f"❌ Erro: Já existe um veículo cadastrado com a placa {placa}.")
+        else:
+            break
+            
+
+    
+    modelo = input("Digite o modelo do veículo: ")
+    if not modelo:
+        print("❌ Erro: O modelo não pode ficar vazio.")
+        return
+
+    
+    cpf = input("Digite cpf do proprietário: ").strip()
+    if cpf not in cadastros_clientes:  
+       print("❌ Erro: O proprietário não encontrado.")
+       return
+    
+    cpf_proprietario=cpf
+    
+    cliente=cadastros_clientes[cpf]["cliente"]
+    
+    proprietario=cliente.nome
+    
+    
+    
+       
+    if not proprietario:
+        print("❌ Erro: O proprietário não pode ficar vazio.")
+        return
+    
+    
+
+
+    # Se passou por tudo, cria o objeto
+    novo_veiculo = Veiculo(placa=placa, modelo=modelo, proprietario=proprietario,cpf_proprietario=cpf_proprietario)
+    cadastros_veiculos[placa] = novo_veiculo
+    print(f"✅ Veículo '{modelo}' cadastrado com sucesso!")
+
+
+
+
+
 def validar_cpf(cpf):
     """Valida se o CPF tem o formato básico correto (ex: 11 dígitos)."""
     if len(cpf) != 11 or not cpf.isdigit():
@@ -113,41 +136,72 @@ def registro_serviços(catalago):
  
 def criar_ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos, catalago):
     id_ordens+=1
+    
+    status_ordem=("aberta")
+    
     while True:
         placa=input("insira a placa do veiculo")
         if placa not in cadastros_veiculos:
             print("placa nao encontrada")
+        
+        
         else:
             break
         
-    serviço=input("quais serviço deseja solicitar? ")           
+    
     Solicitaçoes_serviço[id_ordens]={
                 "placa":placa,
-                "serviço":[serviço]
+                "serviço":[],
+                "status_ordem":status_ordem
             }
-    
-    
+
     while True:
-        resposta=input("Deseja solicitar outro serviço? (s/n): ").strip().lower()
-        if resposta == "sim":
-                serviço = input("Digite outro serviço: ")
-                Solicitaçoes_serviço[id_ordens]["serviço"].append(serviço)
-                        
-            
-        elif resposta=="nao":
-         
-         total=0  
-         for dic in catalago:
-           if dic["serviço"]==serviço:
-              total+=dic["preço"]
-              
-               
         
-           print("total da ordem",total)
-           
-           
-           
-           return id_ordens
+        for numero, dados in enumerate(catalago, start=1):
+            print("Selecione um serviço: ao finalizar, digite(sair)")
+            print(numero, dados["serviço"], dados["preço"])
+    
+        resposta = input("Escolha um serviço: ").strip().lower()    
+        if resposta=="sair":
+            status_ordem=("finalizada")
+            Solicitaçoes_serviço[id_ordens]["status_ordem"]=status_ordem
+            break 
+        else:
+            if not resposta.isdigit():
+                print("Desgraçado, digite um numero correspondente ao item do catalago")
+                continue
+        
+        resposta = int(resposta)
+        
+        if resposta >= 1 and resposta <= len(catalago):
+          indice = resposta - 1
+          Solicitaçoes_serviço[id_ordens]["serviço"].append(catalago[indice]["serviço"])
+                           
+        else:
+            print("Desgraçado, digite um numero correspondente ao item do catalago")
+            continue
+        
+         
+    total=0  
+    for dic in catalago:
+        for dic_serviço in Solicitaçoes_serviço[id_ordens]["serviço"]:
+            if dic["serviço"]==dic_serviço:
+                total+=dic["preço"]
+                
+                
+            
+    print("total da ordem",total)
+            
+            
+            
+   
+        
+    return id_ordens
 
 
 
+def consultar_ordem(cadastros_clientes,Solicitaçoes_serviço,cadastros_veiculos):
+    cliente_selecionado=input("Nome do cliente:")
+    for cpf, dados in cadastros_veiculos.items():
+        cliente=dados["cliente"]
+    

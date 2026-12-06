@@ -83,6 +83,7 @@ def carregar_json_veiculos():
                     atributos["placa"],
                     atributos["modelo"],
                     atributos["proprietario"],
+                    atributos["cpf_proprietario"]
                     )
                 dic_veiculos[placa]=objeto_veiculos    
                 
