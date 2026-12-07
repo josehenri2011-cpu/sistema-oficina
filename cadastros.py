@@ -8,7 +8,7 @@ class Clientes():
         
 
 class Veiculo:
-    def __init__(self, placa, modelo, proprietario,cpf_proprietario):
+    def __init__(self, placa, modelo,proprietario, cpf_proprietario):
         self.placa = placa
         self.modelo = modelo
         self.proprietario = proprietario
@@ -200,8 +200,14 @@ def criar_ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos, 
 
 
 
-def consultar_ordem(cadastros_clientes,Solicitaçoes_serviço,cadastros_veiculos):
-    cliente_selecionado=input("Nome do cliente:")
-    for cpf, dados in cadastros_veiculos.items():
-        cliente=dados["cliente"]
+def consultar_ordem(Solicitaçoes_serviço,cadastros_veiculos):
+    cpf=input("CPF cliente:")
+    for placa_1, dados in cadastros_veiculos.items():
+        if cpf==dados.cpf_proprietario:
+            for id, dados_2 in Solicitaçoes_serviço.items():
+                if dados_2["placa"]==placa_1:
+                    print(dados_2)
+                    
+
+
     

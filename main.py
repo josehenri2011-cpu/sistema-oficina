@@ -1,5 +1,6 @@
 import persistencia
 import cadastros
+import relatorios
 
 
 cadastros_clientes = persistencia.carregar_json_clientes()
@@ -30,6 +31,7 @@ while True:
     3 - Cadastrar veiculo
     4 - Ordem serviço
     5 - Consultar ordem serviço
+    6 - Relatorios
 
     ========================================
     """)
@@ -52,6 +54,9 @@ while True:
         persistencia.salvar_solicitacoes_servico(Solicitaçoes_serviço)
     
     elif opçao==5:
-        
+        cadastros.consultar_ordem(Solicitaçoes_serviço,cadastros_veiculos)
+    
+    elif opçao==6:
+        relatorios.faturamento_total_ordens(Solicitaçoes_serviço,catalago)
 
     # Demais opções do menu serão trabalhadas depois
