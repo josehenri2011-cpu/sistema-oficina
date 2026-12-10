@@ -10,13 +10,27 @@ def faturamento_total_ordens(Solicitaçoes_serviço,catalago):
 
 def serviço_mais_solicitado(Solicitaçoes_serviço, catalago):
     dict_temp = {}
+    
 
     for dados in catalago:
         dict_temp[dados["serviço"]] = 0
 
     # Depois: começa a contagem
     for status_ordem in Solicitaçoes_serviço.values():
-        if status_ordem["status_ordem"] == "finalizada":
+       if status_ordem["status_ordem"] == "finalizada":
             for dados in catalago:
                 quantidade = status_ordem["serviço"].count(dados["serviço"])
                 dict_temp[dados["serviço"]] += quantidade
+        
+    if not any(ordem["status_ordem"] == "finalizada" for ordem in Solicitaçoes_serviço.values()):
+        print("Não existe nenhuma ordem finalizada")
+        return
+            
+                
+    acumulador=0
+    for servico, quantidade in dict_temp.items():
+        if quantidade>acumulador:
+            campeao=servico
+            acumulador=quantidade
+
+    print("serviço mais pedido:", campeao)

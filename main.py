@@ -58,5 +58,6 @@ while True:
     
     elif opçao==6:
         relatorios.faturamento_total_ordens(Solicitaçoes_serviço,catalago)
+        relatorios.serviço_mais_solicitado(Solicitaçoes_serviço, catalago)
 
     # Demais opções do menu serão trabalhadas depois
