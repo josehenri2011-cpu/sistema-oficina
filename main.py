@@ -17,12 +17,12 @@ for chave in Solicitaçoes_serviço.keys():
 
 for dados in cadastros_clientes.values():
     
+    
     identificador=int(dados["ID"])
     id=max(id,identificador)
     
 
 while True:
-    print(cadastros_clientes)
     print("""
     ===== SISTEMA DE GESTÃO DE OFICINA =====
 
@@ -61,5 +61,6 @@ while True:
     elif opçao==6:
         relatorios.faturamento_total_ordens(Solicitaçoes_serviço,catalago)
         relatorios.serviço_mais_solicitado(Solicitaçoes_serviço, catalago)
-
+    else:
+        print("Opção inválida. Por favor, escolha uma opção válida.Seu animal!!")
     # Demais opções do menu serão trabalhadas depois

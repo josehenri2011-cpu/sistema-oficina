@@ -24,7 +24,8 @@ def validar_placa():
         placa=input("Insira a placa do veículo (ex: ABC1234 ou ABC1D23): ").strip()
         placa = placa.strip().upper()
         if not placa.isalnum():
-            print("❌ Erro: A placa deve conter apenas letras e números.")        
+            print("❌ Erro: A placa deve conter apenas letras e números.")
+            continue        
         
         if len(placa) != 7:
             print("❌ Erro: A placa deve ter exatamente 7 caracteres (ex: ABC1234 ou ABC1D23).")
@@ -98,6 +99,7 @@ def criar_veiculo(cadastros_veiculos,cadastros_clientes):
 
     
     cpf = input("Digite cpf do proprietário: ").strip()
+    cpf = cpf.strip()
     if cpf not in cadastros_clientes:  
        print("❌ Erro: O proprietário não encontrado.")
        return
@@ -140,13 +142,12 @@ def validar_cpf(cpf):
 def registro_serviços(catalago):
     serviço=input("Digite o serviço: ")
     serviço=serviço.strip().lower()
-
+        
     if not serviço.strip():
         print("Serviço não pode ficar vazio.")
         return
-    preço=float(input("Digite o preço do serviço: "))
-    
     try:
+        preço=float(input("Digite o preço do serviço: "))
         if preço < 0:
             print("Preço não pode ser negativo.")
             return
@@ -173,10 +174,10 @@ def criar_ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos, 
     
     while True:
         placa=input("insira a placa do veiculo")
+        placa=placa.strip().upper()
         if placa not in cadastros_veiculos:
             print("placa nao encontrada")
-        
-        
+            continue
         else:
             break
         
@@ -188,10 +189,9 @@ def criar_ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos, 
             }
 
     while True:
-        
+        print("Selecione um serviço: ao finalizar, digite(sair)")
         for numero, dados in enumerate(catalago, start=1):
-            print("Selecione um serviço: ao finalizar, digite(sair)")
-            
+            print(numero, dados["serviço"], dados["preço"])
     
         resposta = input("Escolha um serviço: ").strip().lower()    
         if resposta=="sair":
@@ -234,12 +234,14 @@ def criar_ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos, 
 
 def consultar_ordem(Solicitaçoes_serviço,cadastros_veiculos):
     cpf=input("CPF cliente:")
+    cpf=cpf.strip()
     for placa_1, dados in cadastros_veiculos.items():
         if cpf==dados.cpf_proprietario:
             for id, dados_2 in Solicitaçoes_serviço.items():
                 if dados_2["placa"]==placa_1:
                     print(dados_2)
-                    
+        else:
+            print("nao existe ordem de serviço para esse cliente, seu corno") 
 
 
     
