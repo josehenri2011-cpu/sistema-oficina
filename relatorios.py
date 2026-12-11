@@ -29,8 +29,10 @@ def serviço_mais_solicitado(Solicitaçoes_serviço, catalago):
                 
     acumulador=0
     for servico, quantidade in dict_temp.items():
-        if quantidade>acumulador:
+        if quantidade>=acumulador:
             campeao=servico
             acumulador=quantidade
-
-    print("serviço mais pedido:", campeao)
+    if acumulador>0:
+       print("serviço mais pedido:", campeao)
+    else:
+        print("ninguem ganhou essa porra")

@@ -17,7 +17,7 @@ for chave in Solicitaçoes_serviço.keys():
 
 for dados in cadastros_clientes.values():
     
-    identificador=int(chave["ID"])
+    identificador=int(dados["ID"])
     id=max(id,identificador)
     
 
@@ -35,9 +35,11 @@ while True:
 
     ========================================
     """)
-
-    opçao = int(input("Escolha uma opção: "))
-
+    try:
+        opçao = int(input("Escolha uma opção: "))
+    except ValueError:
+        print("Opção inválida. Por favor, escolha uma opção válida.")
+        continue
 
     if opçao == 1:
         id = cadastros.criar_cliente(cadastros_clientes, id)
@@ -46,7 +48,7 @@ while True:
         cadastros.registro_serviços(catalago)
         persistencia.salvar_catalogo(catalago)
     elif opçao == 3:
-        persistencia.criar_veiculo(cadastros_veiculos,cadastros_clientes)
+        cadastros.criar_veiculo(cadastros_veiculos,cadastros_clientes)
         persistencia.salvar_veiculos(cadastros_veiculos)
     
     elif opçao ==4:

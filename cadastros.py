@@ -22,7 +22,9 @@ def validar_placa():
     """Valida se a placa tem o formato básico correto (ex: 7 caracteres)."""
     while True:
         placa=input("Insira a placa do veículo (ex: ABC1234 ou ABC1D23): ").strip()
-        placa = placa.strip()
+        placa = placa.strip().upper()
+        if not placa.isalnum():
+            print("❌ Erro: A placa deve conter apenas letras e números.")        
         
         if len(placa) != 7:
             print("❌ Erro: A placa deve ter exatamente 7 caracteres (ex: ABC1234 ou ABC1D23).")
@@ -40,14 +42,21 @@ def validar_placa():
 
 def criar_cliente(cadastros_clientes,id):
     id +=1
-    nome=input("Digite o nome do cliente: ")
+    while True:
+        nome=input("Digite o nome do cliente: ")
+        if not nome.strip():
+            print("❌ Erro: O nome não pode ficar vazio.")
+            continue
+        break
+    
+    
     while True:
        cpf=input("Digite o CPF do cliente: ")
        cpf = cpf.strip()
-
-    
        if not validar_cpf(cpf):
+           print("❌ Erro: CPF inválido. Tente novamente, seu maldito!")
            continue
+           
         
        if cpf in cadastros_clientes:
            print("❌ Erro: CPF já cadastrado. Tente novamente.")
@@ -55,6 +64,7 @@ def criar_cliente(cadastros_clientes,id):
        break
     
     telefone=input("Digite o telefone do cliente: ")
+    telefone = telefone.strip()
     
     cliente= Clientes(nome,cpf,telefone)
     cadastros_clientes[cpf]={
@@ -81,6 +91,7 @@ def criar_veiculo(cadastros_veiculos,cadastros_clientes):
 
     
     modelo = input("Digite o modelo do veículo: ")
+    modelo=modelo.strip()
     if not modelo:
         print("❌ Erro: O modelo não pode ficar vazio.")
         return
@@ -90,6 +101,8 @@ def criar_veiculo(cadastros_veiculos,cadastros_clientes):
     if cpf not in cadastros_clientes:  
        print("❌ Erro: O proprietário não encontrado.")
        return
+    else:
+        print("✅ Proprietário encontrado, seu maldito!")
     
     cpf_proprietario=cpf
     
@@ -126,7 +139,26 @@ def validar_cpf(cpf):
 
 def registro_serviços(catalago):
     serviço=input("Digite o serviço: ")
+    serviço=serviço.strip().lower()
+
+    if not serviço.strip():
+        print("Serviço não pode ficar vazio.")
+        return
     preço=float(input("Digite o preço do serviço: "))
+    
+    try:
+        if preço < 0:
+            print("Preço não pode ser negativo.")
+            return
+    except ValueError:
+        print("❌ Erro: O preço deve ser um número válido.")
+        return
+    
+    for dados in catalago:
+        if serviço == dados["serviço"]:
+            print("Serviço já cadastrado.")
+            return
+    
     novo_serviço={
         "serviço":serviço,
         "preço":preço
@@ -159,7 +191,7 @@ def criar_ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos, 
         
         for numero, dados in enumerate(catalago, start=1):
             print("Selecione um serviço: ao finalizar, digite(sair)")
-            print(numero, dados["serviço"], dados["preço"])
+            
     
         resposta = input("Escolha um serviço: ").strip().lower()    
         if resposta=="sair":
