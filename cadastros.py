@@ -235,13 +235,21 @@ def criar_ordem_serviço(id_ordens, Solicitaçoes_serviço, cadastros_veiculos, 
 def consultar_ordem(Solicitaçoes_serviço,cadastros_veiculos):
     cpf=input("CPF cliente:")
     cpf=cpf.strip()
+    
+    flag=True
     for placa_1, dados in cadastros_veiculos.items():
         if cpf==dados.cpf_proprietario:
             for id, dados_2 in Solicitaçoes_serviço.items():
                 if dados_2["placa"]==placa_1:
                     print(dados_2)
-        else:
-            print("nao existe ordem de serviço para esse cliente, seu corno") 
+                    flag=False
+                 
+    
+    
+    
+    if flag:
+       print("nao existe ordem de serviço para esse cliente, seu corno") 
+       
 
 
     
